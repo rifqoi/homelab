@@ -1,0 +1,11 @@
+--- a/internal/resources/uci_section.go
++++ b/internal/resources/uci_section.go
+@@ -65,7 +65,7 @@
+ 			"config": schema.StringAttribute{
+ 				Required: true, Description: "Config file name under /etc/config, e.g. `network`.",
+ 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+-				Validators:    nameV,
++				Validators:    []validator.String{stringvalidator.RegexMatches(sectionTypeRe, "must be a valid UCI config name")},
+ 			},
+ 			"type": schema.StringAttribute{
+ 				Required: true, Description: "Section type, e.g. `interface`.",

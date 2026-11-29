@@ -1,0 +1,2485 @@
+{
+  "backup_paths": [
+    "/etc/config/dhcp",
+    "/etc/config/dropbear",
+    "/etc/config/firewall",
+    "/etc/config/luci",
+    "/etc/config/network",
+    "/etc/config/prometheus-node-exporter-lua",
+    "/etc/config/rpcd",
+    "/etc/config/sqm",
+    "/etc/config/system",
+    "/etc/config/tailscale",
+    "/etc/config/ubootenv",
+    "/etc/config/ucitrack",
+    "/etc/config/uhttpd",
+    "/etc/config/wireless",
+    "/etc/crontabs/root",
+    "/etc/dropbear/authorized_keys",
+    "/etc/dropbear/dropbear_ed25519_host_key",
+    "/etc/dropbear/dropbear_rsa_host_key",
+    "/etc/fw_env.config",
+    "/etc/group",
+    "/etc/hosts",
+    "/etc/inittab",
+    "/etc/luci-uploads/.placeholder",
+    "/etc/nftables.d/10-custom-filter-chains.nft",
+    "/etc/nftables.d/README",
+    "/etc/opkg/keys/b5043e70f9a75cde",
+    "/etc/passwd",
+    "/etc/profile",
+    "/etc/rc.local",
+    "/etc/shadow",
+    "/etc/shells",
+    "/etc/shinit",
+    "/etc/sysctl.conf",
+    "/etc/tailscale/derpmap.cached.json",
+    "/etc/tailscale/tailscaled.state"
+  ],
+  "captured_at": "2026-11-29T15:28:30Z",
+  "configs": {
+    "dhcp": [
+      {
+        "anonymous": true,
+        "lists": {
+          "interface": [
+            "homelab",
+            "homelab_vm",
+            "lan",
+            "tailscale"
+          ],
+          "server": [
+            "192.168.31.11",
+            "1.1.1.1"
+          ]
+        },
+        "name": "cfg01411c",
+        "options": {
+          "authoritative": "1",
+          "cachesize": "1000",
+          "domain": "lan",
+          "domainneeded": "1",
+          "ednspacket_max": "1232",
+          "expandhosts": "1",
+          "leasefile": "/tmp/dhcp.leases",
+          "local": "/lan/",
+          "localise_queries": "1",
+          "localservice": "1",
+          "logqueries": "1",
+          "readethers": "1",
+          "rebind_protection": "0",
+          "resolvfile": "/tmp/resolv.conf.d/resolv.conf.auto",
+          "strictorder": "1"
+        },
+        "redacted_options": [],
+        "selector": "@dnsmasq[0]",
+        "type": "dnsmasq"
+      },
+      {
+        "anonymous": false,
+        "lists": {
+          "ra_flags": [
+            "managed-config",
+            "other-config"
+          ]
+        },
+        "name": "lan",
+        "options": {
+          "dhcpv4": "server",
+          "dhcpv6": "server",
+          "interface": "lan",
+          "leasetime": "12h",
+          "limit": "150",
+          "ra": "server",
+          "start": "100"
+        },
+        "redacted_options": [],
+        "selector": "lan",
+        "type": "dhcp"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "wan",
+        "options": {
+          "ignore": "1",
+          "interface": "wan"
+        },
+        "redacted_options": [],
+        "selector": "wan",
+        "type": "dhcp"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "odhcpd",
+        "options": {
+          "leasefile": "/tmp/hosts/odhcpd",
+          "leasetrigger": "/usr/sbin/odhcpd-update",
+          "loglevel": "4",
+          "maindhcp": "0"
+        },
+        "redacted_options": [],
+        "selector": "odhcpd",
+        "type": "odhcpd"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "homelab",
+        "options": {
+          "interface": "homelab",
+          "leasetime": "12h",
+          "limit": "150",
+          "start": "100"
+        },
+        "redacted_options": [],
+        "selector": "homelab",
+        "type": "dhcp"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "iot",
+        "options": {
+          "interface": "iot",
+          "leasetime": "12h",
+          "limit": "150",
+          "start": "100"
+        },
+        "redacted_options": [],
+        "selector": "iot",
+        "type": "dhcp"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "mac": [
+            "90:2E:16:F1:B7:1B"
+          ],
+          "tag": [
+            "nixos-host"
+          ]
+        },
+        "name": "cfg07fe63",
+        "options": {
+          "ip": "192.168.30.101",
+          "leasetime": "infinite",
+          "name": "atlas"
+        },
+        "redacted_options": [],
+        "selector": "@host[0]",
+        "type": "host"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "homelab_vm",
+        "options": {
+          "interface": "homelab_vm",
+          "leasetime": "12h",
+          "limit": "150",
+          "start": "100"
+        },
+        "redacted_options": [],
+        "selector": "homelab_vm",
+        "type": "dhcp"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg09f37d",
+        "options": {
+          "ip": "192.168.31.131",
+          "name": "headlamp.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[0]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0af37d",
+        "options": {
+          "ip": "192.168.31.131",
+          "name": "headlamp-test.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[1]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0bf37d",
+        "options": {
+          "ip": "192.168.31.130",
+          "name": "immich.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[2]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0cf37d",
+        "options": {
+          "ip": "192.168.31.132",
+          "name": "n8n.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[3]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0df37d",
+        "options": {
+          "ip": "192.168.31.133",
+          "name": "garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[4]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0ef37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "s3.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[5]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0ff37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "mac.s3.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[6]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg10f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "test.s3.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[7]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg11f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "terraform-bucket.s3.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[8]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg12f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "web.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[9]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg13f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "mac.web.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[10]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg14f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "test.web.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[11]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg15f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "terraform-bucket.web.garage.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[12]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg16f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "grafana.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[13]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg17f37d",
+        "options": {
+          "ip": "192.168.31.20",
+          "name": "omni.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[14]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg18f37d",
+        "options": {
+          "ip": "192.168.31.20",
+          "name": "omni2omni.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[15]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg19f37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "pocket.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[16]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1af37d",
+        "options": {
+          "ip": "192.168.31.30",
+          "name": "registry.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[17]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1bf37d",
+        "options": {
+          "ip": "192.168.31.135",
+          "name": "omnigent.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[18]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1cf37d",
+        "options": {
+          "ip": "192.168.31.138",
+          "name": "lajur-preview-test-env.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[19]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1df37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "ckx.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[20]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1ef37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "paseo.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[21]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1ff37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-dev.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[22]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg20f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "metamcp.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[23]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg21f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "*.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[24]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg22f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-preview-test-2.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[25]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg23f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feature-kelas-ivana-demo-foundation.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[26]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg24f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-fix-public-account-navigation.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[27]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg25f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feature-ki-020-landing-demo.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[28]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg26f37d",
+        "options": {
+          "ip": "192.168.31.134",
+          "name": "channel.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[29]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg27f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feat-ivana-profile-cv-draft.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[30]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg28f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "vmsingle.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[31]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg29f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feat-landing-testimonial-student-avatar.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[32]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg2af37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feat-tutor-content-studio.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[33]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg2bf37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feat-landing-mini-tryout-explanations.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[34]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg2cf37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "lajur-feat-ki-029-diagnosis-next-step.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[35]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg2df37d",
+        "options": {
+          "ip": "192.168.31.135",
+          "name": "nextcloud.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[36]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg2ef37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "kelasivana-dev.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[37]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg2ff37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "kelasivana-pr-1.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[38]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg30f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "kelasivana-pr-2.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[39]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg31f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "kelasivana-pr-3.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[40]",
+        "type": "domain"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg32f37d",
+        "options": {
+          "ip": "192.168.31.139",
+          "name": "paseo-others.rifqoi.com"
+        },
+        "redacted_options": [],
+        "selector": "@domain[41]",
+        "type": "domain"
+      }
+    ],
+    "dropbear": [
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg014dd4",
+        "options": {
+          "PasswordAuth": "on",
+          "Port": "22",
+          "RootPasswordAuth": "on"
+        },
+        "redacted_options": [],
+        "selector": "@dropbear[0]",
+        "type": "dropbear"
+      }
+    ],
+    "firewall": [
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg01e63d",
+        "options": {
+          "forward": "REJECT",
+          "input": "REJECT",
+          "output": "ACCEPT",
+          "synflood_protect": "1"
+        },
+        "redacted_options": [],
+        "selector": "@defaults[0]",
+        "type": "defaults"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "network": [
+            "lan"
+          ]
+        },
+        "name": "cfg02dc81",
+        "options": {
+          "forward": "ACCEPT",
+          "input": "ACCEPT",
+          "name": "lan",
+          "output": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@zone[0]",
+        "type": "zone"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "network": [
+            "wan",
+            "wan6"
+          ]
+        },
+        "name": "cfg03dc81",
+        "options": {
+          "forward": "REJECT",
+          "input": "REJECT",
+          "masq": "1",
+          "mtu_fix": "1",
+          "name": "wan",
+          "output": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@zone[1]",
+        "type": "zone"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg04ad58",
+        "options": {
+          "dest": "wan",
+          "src": "lan"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[0]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0592bd",
+        "options": {
+          "dest_port": "68",
+          "family": "ipv4",
+          "name": "Allow-DHCP-Renew",
+          "proto": "udp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[0]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0692bd",
+        "options": {
+          "family": "ipv4",
+          "icmp_type": "echo-request",
+          "name": "Allow-Ping",
+          "proto": "icmp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[1]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0792bd",
+        "options": {
+          "family": "ipv4",
+          "name": "Allow-IGMP",
+          "proto": "igmp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[2]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0892bd",
+        "options": {
+          "dest_port": "546",
+          "family": "ipv6",
+          "name": "Allow-DHCPv6",
+          "proto": "udp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[3]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "icmp_type": [
+            "130/0",
+            "131/0",
+            "132/0",
+            "143/0"
+          ]
+        },
+        "name": "cfg0992bd",
+        "options": {
+          "family": "ipv6",
+          "name": "Allow-MLD",
+          "proto": "icmp",
+          "src": "wan",
+          "src_ip": "fe80::/10",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[4]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "icmp_type": [
+            "echo-request",
+            "echo-reply",
+            "destination-unreachable",
+            "packet-too-big",
+            "time-exceeded",
+            "bad-header",
+            "unknown-header-type",
+            "router-solicitation",
+            "neighbour-solicitation",
+            "router-advertisement",
+            "neighbour-advertisement"
+          ]
+        },
+        "name": "cfg0a92bd",
+        "options": {
+          "family": "ipv6",
+          "limit": "1000/sec",
+          "name": "Allow-ICMPv6-Input",
+          "proto": "icmp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[5]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "icmp_type": [
+            "echo-request",
+            "echo-reply",
+            "destination-unreachable",
+            "packet-too-big",
+            "time-exceeded",
+            "bad-header",
+            "unknown-header-type"
+          ]
+        },
+        "name": "cfg0b92bd",
+        "options": {
+          "dest": "*",
+          "family": "ipv6",
+          "limit": "1000/sec",
+          "name": "Allow-ICMPv6-Forward",
+          "proto": "icmp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[6]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0c92bd",
+        "options": {
+          "dest": "lan",
+          "name": "Allow-IPSec-ESP",
+          "proto": "esp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[7]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0d92bd",
+        "options": {
+          "dest": "lan",
+          "dest_port": "500",
+          "name": "Allow-ISAKMP",
+          "proto": "udp",
+          "src": "wan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[8]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "network": [
+            "homelab"
+          ]
+        },
+        "name": "cfg0edc81",
+        "options": {
+          "forward": "REJECT",
+          "input": "REJECT",
+          "name": "HomelabZone",
+          "output": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@zone[2]",
+        "type": "zone"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0fad58",
+        "options": {
+          "dest": "wan",
+          "src": "HomelabZone"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[1]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg10ad58",
+        "options": {
+          "dest": "HomelabZone",
+          "src": "lan"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[2]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "proto": [
+            "tcp",
+            "udp",
+            "icmp"
+          ]
+        },
+        "name": "cfg1192bd",
+        "options": {
+          "dest_port": "53 67 68",
+          "name": "Homelab DHCP and DNS",
+          "src": "HomelabZone",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[9]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "dest_ip": [
+            "192.168.11.1"
+          ],
+          "proto": [
+            "tcp",
+            "udp",
+            "icmp"
+          ]
+        },
+        "name": "cfg1292bd",
+        "options": {
+          "dest_port": "80 443 9000 22",
+          "name": "Homelab Can Access LAN Gateway",
+          "src": "HomelabZone",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[10]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "network": [
+            "iot"
+          ]
+        },
+        "name": "cfg13dc81",
+        "options": {
+          "forward": "REJECT",
+          "input": "REJECT",
+          "name": "IOTZone",
+          "output": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@zone[3]",
+        "type": "zone"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "proto": [
+            "tcp",
+            "udp",
+            "icmp"
+          ]
+        },
+        "name": "cfg1492bd",
+        "options": {
+          "dest_port": "53 67 68",
+          "name": "IoT can access DHCP and DNS",
+          "src": "IOTZone",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[11]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "network": [
+            "tailscale"
+          ]
+        },
+        "name": "cfg15dc81",
+        "options": {
+          "forward": "ACCEPT",
+          "input": "ACCEPT",
+          "name": "tailscale",
+          "output": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@zone[4]",
+        "type": "zone"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "src_ip": [
+            "192.168.30.101"
+          ]
+        },
+        "name": "cfg1692bd",
+        "options": {
+          "dest_port": "80 22 9000 443",
+          "name": "Nixos Host can access lan gateway",
+          "src": "HomelabZone",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[12]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "network": [
+            "homelab_vm"
+          ]
+        },
+        "name": "cfg17dc81",
+        "options": {
+          "forward": "REJECT",
+          "input": "REJECT",
+          "name": "HomelabVM",
+          "output": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@zone[5]",
+        "type": "zone"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg18ad58",
+        "options": {
+          "dest": "wan",
+          "src": "HomelabVM"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[3]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "proto": [
+            "tcp",
+            "udp",
+            "icmp"
+          ]
+        },
+        "name": "cfg1992bd",
+        "options": {
+          "dest_port": "53 68 67 443 7844",
+          "name": "Homelab VM can access DHCP and DNS",
+          "src": "HomelabVM",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[13]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "src_ip": [
+            "192.168.30.101"
+          ]
+        },
+        "name": "cfg1a92bd",
+        "options": {
+          "dest": "HomelabVM",
+          "name": "Homelab Host can access Homelab VM",
+          "src": "HomelabZone",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[14]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1b92bd",
+        "options": {
+          "dest": "HomelabVM",
+          "name": "Lan can access Homelab VM",
+          "src": "lan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[15]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "dest_ip": [
+            "192.168.31.11"
+          ],
+          "proto": [
+            "tcp",
+            "udp",
+            "icmp"
+          ]
+        },
+        "name": "cfg1c92bd",
+        "options": {
+          "dest": "*",
+          "dest_port": "53",
+          "name": "LAN br99 can access blocky dns ",
+          "src": "lan",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[16]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1dad58",
+        "options": {
+          "dest": "HomelabVM",
+          "src": "tailscale"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[4]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1ead58",
+        "options": {
+          "dest": "wan",
+          "src": "tailscale"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[5]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg1fad58",
+        "options": {
+          "dest": "tailscale",
+          "src": "HomelabVM"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[6]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg20ad58",
+        "options": {
+          "dest": "tailscale",
+          "src": "HomelabZone"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[7]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg21ad58",
+        "options": {
+          "dest": "HomelabZone",
+          "src": "tailscale"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[8]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "dest_ip": [
+            "192.168.30.101"
+          ],
+          "src_ip": [
+            "192.168.31.12"
+          ]
+        },
+        "name": "cfg2292bd",
+        "options": {
+          "dest": "HomelabZone",
+          "dest_port": "9090",
+          "name": "Grafana can access nixos host prometheus",
+          "src": "HomelabVM",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[17]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg23ad58",
+        "options": {
+          "dest": "HomelabVM",
+          "src": "HomelabZone"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[9]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg24ad58",
+        "options": {
+          "dest": "HomelabVM",
+          "src": "lan"
+        },
+        "redacted_options": [],
+        "selector": "@forwarding[10]",
+        "type": "forwarding"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "dest_ip": [
+            "192.168.30.101"
+          ],
+          "proto": [
+            "tcp",
+            "udp",
+            "icmp"
+          ]
+        },
+        "name": "cfg2592bd",
+        "options": {
+          "dest": "HomelabZone",
+          "name": "Br31 can access 192.168.30.101",
+          "src": "HomelabVM",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[18]",
+        "type": "rule"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "dest_ip": [
+            "192.168.31.1"
+          ]
+        },
+        "name": "cfg2692bd",
+        "options": {
+          "dest_port": "80",
+          "name": "br31 can access router port 80",
+          "src": "HomelabVM",
+          "target": "ACCEPT"
+        },
+        "redacted_options": [],
+        "selector": "@rule[19]",
+        "type": "rule"
+      }
+    ],
+    "luci": [
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "main",
+        "options": {
+          "lang": "auto",
+          "mediaurlbase": "/luci-static/bootstrap",
+          "resourcebase": "/luci-static/resources",
+          "ubuspath": "/ubus/"
+        },
+        "redacted_options": [],
+        "selector": "main",
+        "type": "core"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "flash_keep",
+        "options": {
+          "dropbear": "/etc/dropbear/",
+          "firewall": "/etc/firewall.user",
+          "openvpn": "/etc/openvpn/",
+          "opkg": "/etc/opkg.conf",
+          "passwd": "/etc/passwd",
+          "uci": "/etc/config/",
+          "uploads": "/lib/uci/upload/"
+        },
+        "redacted_options": [],
+        "selector": "flash_keep",
+        "type": "extern"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "languages",
+        "options": {},
+        "redacted_options": [],
+        "selector": "languages",
+        "type": "internal"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "sauth",
+        "options": {
+          "sessionpath": "/tmp/luci-sessions",
+          "sessiontime": "3600"
+        },
+        "redacted_options": [],
+        "selector": "sauth",
+        "type": "internal"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "ccache",
+        "options": {
+          "enable": "1"
+        },
+        "redacted_options": [],
+        "selector": "ccache",
+        "type": "internal"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "themes",
+        "options": {
+          "Bootstrap": "/luci-static/bootstrap",
+          "BootstrapDark": "/luci-static/bootstrap-dark",
+          "BootstrapLight": "/luci-static/bootstrap-light"
+        },
+        "redacted_options": [],
+        "selector": "themes",
+        "type": "internal"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "apply",
+        "options": {
+          "display": "1.5",
+          "holdoff": "4",
+          "rollback": "90",
+          "timeout": "5"
+        },
+        "redacted_options": [],
+        "selector": "apply",
+        "type": "internal"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "diag",
+        "options": {
+          "dns": "openwrt.org",
+          "ping": "openwrt.org",
+          "route": "openwrt.org"
+        },
+        "redacted_options": [],
+        "selector": "diag",
+        "type": "internal"
+      }
+    ],
+    "network": [
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "loopback",
+        "options": {
+          "device": "lo",
+          "ipaddr": "127.0.0.1",
+          "netmask": "255.0.0.0",
+          "proto": "static"
+        },
+        "redacted_options": [],
+        "selector": "loopback",
+        "type": "interface"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "globals",
+        "options": {
+          "packet_steering": "1",
+          "ula_prefix": "fdbb:7e3e:4c23::/48"
+        },
+        "redacted_options": [],
+        "selector": "globals",
+        "type": "globals"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "ports": [
+            "lan1",
+            "lan2"
+          ]
+        },
+        "name": "cfg030f15",
+        "options": {
+          "name": "br-lan",
+          "type": "bridge"
+        },
+        "redacted_options": [],
+        "selector": "@device[0]",
+        "type": "device"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "lan",
+        "options": {
+          "device": "br-lan.99",
+          "ip6assign": "60",
+          "ipaddr": "192.168.11.1",
+          "netmask": "255.255.255.0",
+          "proto": "static"
+        },
+        "redacted_options": [],
+        "selector": "lan",
+        "type": "interface"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "wan",
+        "options": {
+          "device": "wan",
+          "proto": "dhcp"
+        },
+        "redacted_options": [],
+        "selector": "wan",
+        "type": "interface"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "wan6",
+        "options": {
+          "device": "wan",
+          "proto": "dhcpv6"
+        },
+        "redacted_options": [],
+        "selector": "wan6",
+        "type": "interface"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "ports": [
+            "lan2:t"
+          ]
+        },
+        "name": "cfg07a1b0",
+        "options": {
+          "device": "br-lan",
+          "vlan": "30"
+        },
+        "redacted_options": [],
+        "selector": "@bridge-vlan[0]",
+        "type": "bridge-vlan"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "ports": [
+            "lan1:u*"
+          ]
+        },
+        "name": "cfg08a1b0",
+        "options": {
+          "device": "br-lan",
+          "vlan": "99"
+        },
+        "redacted_options": [],
+        "selector": "@bridge-vlan[1]",
+        "type": "bridge-vlan"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "homelab",
+        "options": {
+          "device": "br-lan.30",
+          "ipaddr": "192.168.30.1",
+          "netmask": "255.255.255.0",
+          "proto": "static"
+        },
+        "redacted_options": [],
+        "selector": "homelab",
+        "type": "interface"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0a0f15",
+        "options": {
+          "ifname": "br-lan",
+          "ipv6": "0",
+          "name": "br-lan.99",
+          "type": "8021q",
+          "vid": "99"
+        },
+        "redacted_options": [],
+        "selector": "@device[1]",
+        "type": "device"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "ports": [
+            "lan2:t"
+          ]
+        },
+        "name": "cfg0ba1b0",
+        "options": {
+          "device": "br-lan",
+          "vlan": "40"
+        },
+        "redacted_options": [],
+        "selector": "@bridge-vlan[2]",
+        "type": "bridge-vlan"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "iot",
+        "options": {
+          "device": "br-lan.40",
+          "ipaddr": "192.168.40.1",
+          "netmask": "255.255.255.0",
+          "proto": "static"
+        },
+        "redacted_options": [],
+        "selector": "iot",
+        "type": "interface"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "tailscale",
+        "options": {
+          "device": "tailscale0",
+          "proto": "none"
+        },
+        "redacted_options": [],
+        "selector": "tailscale",
+        "type": "interface"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "ports": [
+            "lan2:t"
+          ]
+        },
+        "name": "cfg0ea1b0",
+        "options": {
+          "device": "br-lan",
+          "vlan": "31"
+        },
+        "redacted_options": [],
+        "selector": "@bridge-vlan[3]",
+        "type": "bridge-vlan"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "homelab_vm",
+        "options": {
+          "device": "br-lan.31",
+          "ipaddr": "192.168.31.1",
+          "netmask": "255.255.255.0",
+          "proto": "static"
+        },
+        "redacted_options": [],
+        "selector": "homelab_vm",
+        "type": "interface"
+      }
+    ],
+    "prometheus-node-exporter-lua": [
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "main",
+        "options": {
+          "listen_interface": "lan",
+          "listen_port": "9000"
+        },
+        "redacted_options": [],
+        "selector": "main",
+        "type": "prometheus-node-exporter-lua"
+      }
+    ],
+    "rpcd": [
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg017c4e",
+        "options": {
+          "socket": "/var/run/ubus/ubus.sock",
+          "timeout": "30"
+        },
+        "redacted_options": [],
+        "selector": "@rpcd[0]",
+        "type": "rpcd"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "read": [
+            "*"
+          ],
+          "write": [
+            "*"
+          ]
+        },
+        "name": "cfg02f8be",
+        "options": {
+          "password": "$p$root",
+          "username": "root"
+        },
+        "redacted_options": [],
+        "selector": "@login[0]",
+        "type": "login"
+      }
+    ],
+    "sqm": [
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "eth1",
+        "options": {
+          "debug_logging": "0",
+          "download": "110000",
+          "enabled": "1",
+          "interface": "@wan",
+          "linklayer": "none",
+          "qdisc": "cake",
+          "script": "piece_of_cake.qos",
+          "upload": "80000",
+          "verbosity": "5"
+        },
+        "redacted_options": [],
+        "selector": "eth1",
+        "type": "queue"
+      }
+    ],
+    "system": [
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg01e48a",
+        "options": {
+          "compat_version": "1.1",
+          "conloglevel": "8",
+          "cronloglevel": "5",
+          "hostname": "openwrt",
+          "log_proto": "udp",
+          "log_size": "64",
+          "timezone": "WIB-7",
+          "ttylogin": "0",
+          "urandom_seed": "0",
+          "zonename": "Asia/Jakarta"
+        },
+        "redacted_options": [],
+        "selector": "@system[0]",
+        "type": "system"
+      },
+      {
+        "anonymous": false,
+        "lists": {
+          "server": [
+            "0.openwrt.pool.ntp.org",
+            "1.openwrt.pool.ntp.org",
+            "2.openwrt.pool.ntp.org",
+            "3.openwrt.pool.ntp.org"
+          ]
+        },
+        "name": "ntp",
+        "options": {},
+        "redacted_options": [],
+        "selector": "ntp",
+        "type": "timeserver"
+      }
+    ],
+    "tailscale": [
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "settings",
+        "options": {
+          "log_stderr": "1",
+          "log_stdout": "1",
+          "port": "41641",
+          "state_file": "/etc/tailscale/tailscaled.state"
+        },
+        "redacted_options": [],
+        "selector": "settings",
+        "type": "settings"
+      }
+    ],
+    "ubootenv": [
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg016cb7",
+        "options": {
+          "dev": "/dev/mtd1",
+          "envsize": "0x20000",
+          "offset": "0x0",
+          "secsize": "0x20000"
+        },
+        "redacted_options": [],
+        "selector": "@ubootenv[0]",
+        "type": "ubootenv"
+      }
+    ],
+    "ucitrack": [
+      {
+        "anonymous": true,
+        "lists": {
+          "affects": [
+            "dhcp"
+          ]
+        },
+        "name": "cfg0102af",
+        "options": {
+          "init": "network"
+        },
+        "redacted_options": [],
+        "selector": "@network[0]",
+        "type": "network"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "affects": [
+            "network"
+          ]
+        },
+        "name": "cfg02e233",
+        "options": {},
+        "redacted_options": [],
+        "selector": "@wireless[0]",
+        "type": "wireless"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "affects": [
+            "luci-splash",
+            "qos",
+            "miniupnpd",
+            "sqm"
+          ]
+        },
+        "name": "cfg03b57b",
+        "options": {
+          "init": "firewall"
+        },
+        "redacted_options": [],
+        "selector": "@firewall[0]",
+        "type": "firewall"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg04c845",
+        "options": {
+          "init": "olsrd"
+        },
+        "redacted_options": [],
+        "selector": "@olsr[0]",
+        "type": "olsr"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "affects": [
+            "odhcpd"
+          ]
+        },
+        "name": "cfg05ad04",
+        "options": {
+          "init": "dnsmasq"
+        },
+        "redacted_options": [],
+        "selector": "@dhcp[0]",
+        "type": "dhcp"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg06f057",
+        "options": {
+          "init": "odhcpd"
+        },
+        "redacted_options": [],
+        "selector": "@odhcpd[0]",
+        "type": "odhcpd"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg074dd4",
+        "options": {
+          "init": "dropbear"
+        },
+        "redacted_options": [],
+        "selector": "@dropbear[0]",
+        "type": "dropbear"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg088cc9",
+        "options": {
+          "init": "httpd"
+        },
+        "redacted_options": [],
+        "selector": "@httpd[0]",
+        "type": "httpd"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg09cd75",
+        "options": {
+          "exec": "/sbin/block mount"
+        },
+        "redacted_options": [],
+        "selector": "@fstab[0]",
+        "type": "fstab"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0aa258",
+        "options": {
+          "init": "qos"
+        },
+        "redacted_options": [],
+        "selector": "@qos[0]",
+        "type": "qos"
+      },
+      {
+        "anonymous": true,
+        "lists": {
+          "affects": [
+            "luci_statistics",
+            "dhcp"
+          ]
+        },
+        "name": "cfg0be48a",
+        "options": {
+          "exec": "/etc/init.d/log reload",
+          "init": "led"
+        },
+        "redacted_options": [],
+        "selector": "@system[0]",
+        "type": "system"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0c003c",
+        "options": {
+          "init": "luci_splash"
+        },
+        "redacted_options": [],
+        "selector": "@luci_splash[0]",
+        "type": "luci_splash"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0d804c",
+        "options": {
+          "init": "miniupnpd"
+        },
+        "redacted_options": [],
+        "selector": "@upnpd[0]",
+        "type": "upnpd"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0e8036",
+        "options": {
+          "init": "ntpclient"
+        },
+        "redacted_options": [],
+        "selector": "@ntpclient[0]",
+        "type": "ntpclient"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg0f0f89",
+        "options": {
+          "init": "samba"
+        },
+        "redacted_options": [],
+        "selector": "@samba[0]",
+        "type": "samba"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg10822b",
+        "options": {
+          "init": "tinyproxy"
+        },
+        "redacted_options": [],
+        "selector": "@tinyproxy[0]",
+        "type": "tinyproxy"
+      },
+      {
+        "anonymous": true,
+        "lists": {},
+        "name": "cfg11ab16",
+        "options": {
+          "init": "sqm"
+        },
+        "redacted_options": [],
+        "selector": "@sqm[0]",
+        "type": "sqm"
+      }
+    ],
+    "uhttpd": [
+      {
+        "anonymous": false,
+        "lists": {
+          "listen_http": [
+            "0.0.0.0:80",
+            "[::]:80"
+          ],
+          "listen_https": [
+            "0.0.0.0:443",
+            "[::]:443"
+          ],
+          "lua_prefix": [
+            "/cgi-bin/luci=/usr/lib/lua/luci/sgi/uhttpd.lua"
+          ]
+        },
+        "name": "main",
+        "options": {
+          "cert": "/etc/uhttpd.crt",
+          "cgi_prefix": "/cgi-bin",
+          "home": "/www",
+          "http_keepalive": "20",
+          "key": "/etc/uhttpd.key",
+          "max_connections": "100",
+          "max_requests": "3",
+          "network_timeout": "30",
+          "redirect_https": "0",
+          "rfc1918_filter": "1",
+          "script_timeout": "60",
+          "tcp_keepalive": "1",
+          "ubus_prefix": "/ubus"
+        },
+        "redacted_options": [],
+        "selector": "main",
+        "type": "uhttpd"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "defaults",
+        "options": {
+          "bits": "2048",
+          "commonname": "OpenWrt",
+          "country": "ZZ",
+          "days": "730",
+          "ec_curve": "P-256",
+          "key_type": "ec",
+          "location": "Unknown",
+          "state": "Somewhere"
+        },
+        "redacted_options": [],
+        "selector": "defaults",
+        "type": "cert"
+      }
+    ],
+    "wireless": [
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "radio0",
+        "options": {
+          "band": "2g",
+          "cell_density": "0",
+          "channel": "11",
+          "country": "ID",
+          "disabled": "0",
+          "htmode": "HT20",
+          "path": "1e140000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0",
+          "type": "mac80211"
+        },
+        "redacted_options": [],
+        "selector": "radio0",
+        "type": "wifi-device"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "default_radio0",
+        "options": {
+          "device": "radio0",
+          "encryption": "psk2",
+          "mode": "ap",
+          "network": "lan",
+          "ssid": "Rahmat Ilahi2"
+        },
+        "redacted_options": [
+          "key"
+        ],
+        "selector": "default_radio0",
+        "type": "wifi-iface"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "radio1",
+        "options": {
+          "band": "5g",
+          "cell_density": "0",
+          "channel": "36",
+          "country": "ID",
+          "htmode": "HE80",
+          "path": "1e140000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0+1",
+          "type": "mac80211"
+        },
+        "redacted_options": [],
+        "selector": "radio1",
+        "type": "wifi-device"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "default_radio1",
+        "options": {
+          "device": "radio1",
+          "encryption": "psk2",
+          "mode": "ap",
+          "network": "lan",
+          "ssid": "Rahmat Ilahi 5GHz",
+          "vid": "99"
+        },
+        "redacted_options": [
+          "key"
+        ],
+        "selector": "default_radio1",
+        "type": "wifi-iface"
+      },
+      {
+        "anonymous": false,
+        "lists": {},
+        "name": "wifinet2",
+        "options": {
+          "device": "radio1",
+          "encryption": "psk2",
+          "hidden": "1",
+          "mode": "ap",
+          "network": "homelab",
+          "ssid": "hl-wifi",
+          "vid": "30"
+        },
+        "redacted_options": [
+          "key"
+        ],
+        "selector": "wifinet2",
+        "type": "wifi-iface"
+      }
+    ]
+  },
+  "enabled_services": [
+    {
+      "link": "S00sysfixtime",
+      "target": "../init.d/sysfixtime"
+    },
+    {
+      "link": "S00urngd",
+      "target": "../init.d/urngd"
+    },
+    {
+      "link": "S10boot",
+      "target": "../init.d/boot"
+    },
+    {
+      "link": "S10system",
+      "target": "../init.d/system"
+    },
+    {
+      "link": "S11sysctl",
+      "target": "../init.d/sysctl"
+    },
+    {
+      "link": "S12log",
+      "target": "../init.d/log"
+    },
+    {
+      "link": "S12rpcd",
+      "target": "../init.d/rpcd"
+    },
+    {
+      "link": "S19dnsmasq",
+      "target": "../init.d/dnsmasq"
+    },
+    {
+      "link": "S19dropbear",
+      "target": "../init.d/dropbear"
+    },
+    {
+      "link": "S19firewall",
+      "target": "../init.d/firewall"
+    },
+    {
+      "link": "S19wpad",
+      "target": "../init.d/wpad"
+    },
+    {
+      "link": "S20network",
+      "target": "../init.d/network"
+    },
+    {
+      "link": "S25packet_steering",
+      "target": "../init.d/packet_steering"
+    },
+    {
+      "link": "S35odhcpd",
+      "target": "../init.d/odhcpd"
+    },
+    {
+      "link": "S50cron",
+      "target": "../init.d/cron"
+    },
+    {
+      "link": "S50sqm",
+      "target": "../init.d/sqm"
+    },
+    {
+      "link": "S50uhttpd",
+      "target": "../init.d/uhttpd"
+    },
+    {
+      "link": "S60prometheus-node-exporter-lua",
+      "target": "../init.d/prometheus-node-exporter-lua"
+    },
+    {
+      "link": "S80tailscale",
+      "target": "../init.d/tailscale"
+    },
+    {
+      "link": "S80ucitrack",
+      "target": "../init.d/ucitrack"
+    },
+    {
+      "link": "S94gpio_switch",
+      "target": "../init.d/gpio_switch"
+    },
+    {
+      "link": "S95done",
+      "target": "../init.d/done"
+    },
+    {
+      "link": "S96led",
+      "target": "../init.d/led"
+    },
+    {
+      "link": "S98sysntpd",
+      "target": "../init.d/sysntpd"
+    },
+    {
+      "link": "S99bootcount",
+      "target": "../init.d/bootcount"
+    },
+    {
+      "link": "S99urandom_seed",
+      "target": "../init.d/urandom_seed"
+    }
+  ],
+  "packages": {
+    ".extra-system-deps.": "70263243df89aed7b099c2c8ee12121333666befcbc5ef598dbddd52c6f8e557",
+    "base-files": "1562-r24106-10cc5fcd00",
+    "busybox": "1.36.1-1",
+    "ca-bundle": "20230311-1",
+    "cgi-io": "2022-08-10-901b0f04-21",
+    "curl": "8.7.1-r1",
+    "dnsmasq": "2.90-2",
+    "dnsmasq-full": "2.90-2",
+    "dropbear": "2022.82-6",
+    "firewall4": "2023-09-01-598d9fbb-1",
+    "fstools": "2023-02-28-bfe882d5-1",
+    "fwtool": "2019-11-12-8f7fe925-1",
+    "getrandom": "2022-08-13-4c7b720b-2",
+    "hostapd-common": "2023-09-08-e5ccbfc6-8",
+    "htop": "3.3.0-1",
+    "ip-full": "6.3.0-1",
+    "iptables-mod-ipopt": "1.8.8-2",
+    "iptables-zz-legacy": "1.8.8-2",
+    "iw": "5.19-1",
+    "iwinfo": "2023-07-01-ca79f641-1",
+    "jansson4": "2.14-3",
+    "jshn": "2023-05-23-75a3b870-1",
+    "jsonfilter": "2024-01-23-594cfa86-1",
+    "kernel": "5.15.167-1-144de9e5c1a8813b724b14faa054d9f0",
+    "kmod-cfg80211": "5.15.167+6.1.110-1-1",
+    "kmod-crypto-aead": "5.15.167-1",
+    "kmod-crypto-ccm": "5.15.167-1",
+    "kmod-crypto-cmac": "5.15.167-1",
+    "kmod-crypto-crc32c": "5.15.167-1",
+    "kmod-crypto-ctr": "5.15.167-1",
+    "kmod-crypto-gcm": "5.15.167-1",
+    "kmod-crypto-gf128": "5.15.167-1",
+    "kmod-crypto-ghash": "5.15.167-1",
+    "kmod-crypto-hash": "5.15.167-1",
+    "kmod-crypto-hmac": "5.15.167-1",
+    "kmod-crypto-manager": "5.15.167-1",
+    "kmod-crypto-null": "5.15.167-1",
+    "kmod-crypto-rng": "5.15.167-1",
+    "kmod-crypto-seqiv": "5.15.167-1",
+    "kmod-crypto-sha512": "5.15.167-1",
+    "kmod-gpio-button-hotplug": "5.15.167-3",
+    "kmod-hwmon-core": "5.15.167-1",
+    "kmod-ifb": "5.15.167-1",
+    "kmod-ipt-core": "5.15.167-1",
+    "kmod-ipt-ipopt": "5.15.167-1",
+    "kmod-leds-gpio": "5.15.167-1",
+    "kmod-lib-crc-ccitt": "5.15.167-1",
+    "kmod-lib-crc32c": "5.15.167-1",
+    "kmod-mac80211": "5.15.167+6.1.110-1-1",
+    "kmod-mt76-connac": "5.15.167+2024-04-03-1e336a85-1",
+    "kmod-mt76-core": "5.15.167+2024-04-03-1e336a85-1",
+    "kmod-mt7915-firmware": "5.15.167+2024-04-03-1e336a85-1",
+    "kmod-mt7915e": "5.15.167+2024-04-03-1e336a85-1",
+    "kmod-nf-conntrack": "5.15.167-1",
+    "kmod-nf-conntrack-netlink": "5.15.167-1",
+    "kmod-nf-conntrack6": "5.15.167-1",
+    "kmod-nf-flow": "5.15.167-1",
+    "kmod-nf-ipt": "5.15.167-1",
+    "kmod-nf-log": "5.15.167-1",
+    "kmod-nf-log6": "5.15.167-1",
+    "kmod-nf-nat": "5.15.167-1",
+    "kmod-nf-reject": "5.15.167-1",
+    "kmod-nf-reject6": "5.15.167-1",
+    "kmod-nfnetlink": "5.15.167-1",
+    "kmod-nft-core": "5.15.167-1",
+    "kmod-nft-fib": "5.15.167-1",
+    "kmod-nft-nat": "5.15.167-1",
+    "kmod-nft-offload": "5.15.167-1",
+    "kmod-ppp": "5.15.167-1",
+    "kmod-pppoe": "5.15.167-1",
+    "kmod-pppox": "5.15.167-1",
+    "kmod-sched-cake": "5.15.167-1",
+    "kmod-sched-core": "5.15.167-1",
+    "kmod-slhc": "5.15.167-1",
+    "kmod-thermal": "5.15.167-1",
+    "kmod-tun": "5.15.167-1",
+    "libblobmsg-json20230523": "2023-05-23-75a3b870-1",
+    "libbpf1": "1.2.2-1",
+    "libc": "1.2.4-4",
+    "libcurl4": "8.7.1-r1",
+    "libelf1": "0.189-1",
+    "libgcc1": "12.3.0-4",
+    "libgmp10": "6.2.1-1",
+    "libip4tc2": "1.8.8-2",
+    "libip6tc2": "1.8.8-2",
+    "libiptext0": "1.8.8-2",
+    "libiptext6-0": "1.8.8-2",
+    "libiwinfo-data": "2023-07-01-ca79f641-1",
+    "libiwinfo-lua": "2023-07-01-ca79f641-1",
+    "libiwinfo20230701": "2023-07-01-ca79f641-1",
+    "libjson-c5": "0.16-3",
+    "libjson-script20230523": "2023-05-23-75a3b870-1",
+    "liblua5.1.5": "5.1.5-11",
+    "liblucihttp-lua": "2023-03-15-9b5b683f-1",
+    "liblucihttp-ucode": "2023-03-15-9b5b683f-1",
+    "liblucihttp0": "2023-03-15-9b5b683f-1",
+    "libmbedtls12": "2.28.9-1",
+    "libmnl0": "1.0.5-1",
+    "libncurses6": "6.4-2",
+    "libnetfilter-conntrack3": "1.0.9-2",
+    "libnettle8": "3.9.1-1",
+    "libnfnetlink0": "1.0.2-1",
+    "libnftnl11": "1.2.6-1",
+    "libnghttp2-14": "1.57.0-1",
+    "libnl-tiny1": "2023-07-27-bc92a280-1",
+    "libpcap1": "1.10.4-1",
+    "libpthread": "1.2.4-4",
+    "libubox20230523": "2023-05-23-75a3b870-1",
+    "libubus-lua": "2023-06-05-f787c97b-1",
+    "libubus20230605": "2023-06-05-f787c97b-1",
+    "libuci20130104": "2023-08-10-5781664d-1",
+    "libuclient20201210": "2023-04-13-007d9454-1",
+    "libucode20230711": "2024-07-11-1a8a0bcf-3",
+    "libustream-mbedtls20201210": "2023-02-25-498f6e26-1",
+    "libxtables12": "1.8.8-2",
+    "logd": "2022-08-13-4c7b720b-2",
+    "lua": "5.1.5-11",
+    "luasocket": "3.1.0-1",
+    "luci": "git-25.088.25299-77109ee",
+    "luci-app-firewall": "git-25.088.25299-77109ee",
+    "luci-app-opkg": "git-25.088.25299-77109ee",
+    "luci-app-sqm": "git-25.222.75657-7ce34fe",
+    "luci-base": "git-25.088.25299-77109ee",
+    "luci-compat": "git-25.222.75657-7ce34fe",
+    "luci-lib-base": "git-25.222.75657-7ce34fe",
+    "luci-lib-ip": "git-25.222.75657-7ce34fe",
+    "luci-lib-ipkg": "git-25.222.75657-7ce34fe",
+    "luci-lib-json": "git-25.222.75657-7ce34fe",
+    "luci-lib-jsonc": "git-25.222.75657-7ce34fe",
+    "luci-lib-nixio": "git-25.222.75657-7ce34fe",
+    "luci-light": "git-25.088.25299-77109ee",
+    "luci-lua-runtime": "git-25.222.75657-7ce34fe",
+    "luci-mod-admin-full": "git-25.088.25299-77109ee",
+    "luci-mod-network": "git-25.088.25299-77109ee",
+    "luci-mod-rpc": "git-25.222.75657-7ce34fe",
+    "luci-mod-status": "git-25.088.25299-77109ee",
+    "luci-mod-system": "git-25.088.25299-77109ee",
+    "luci-proto-ipv6": "git-25.088.25299-77109ee",
+    "luci-proto-ppp": "git-25.088.25299-77109ee",
+    "luci-theme-bootstrap": "git-25.088.25299-77109ee",
+    "mtd": "26",
+    "netifd": "2024-01-04-c18cc79d-2",
+    "nftables-json": "1.0.8-1",
+    "odhcp6c": "2023-05-12-bcd28363-20",
+    "odhcpd-ipv6only": "2023-10-24-d8118f6e-1",
+    "openwrt-keyring": "2022-03-25-62471e69-2",
+    "opkg": "2022-02-24-d038e5b6-2",
+    "ppp": "2.4.9.git-2021-01-04-4",
+    "ppp-mod-pppoe": "2.4.9.git-2021-01-04-4",
+    "procd": "2023-06-25-2db83655-2",
+    "procd-seccomp": "2023-06-25-2db83655-2",
+    "procd-ujail": "2023-06-25-2db83655-2",
+    "prometheus-node-exporter-lua": "2024.06.16-2",
+    "prometheus-node-exporter-lua-nat_traffic": "2024.06.16-2",
+    "prometheus-node-exporter-lua-netstat": "2024.06.16-2",
+    "prometheus-node-exporter-lua-openwrt": "2024.06.16-2",
+    "prometheus-node-exporter-lua-wifi": "2024.06.16-2",
+    "prometheus-node-exporter-lua-wifi_stations": "2024.06.16-2",
+    "rpcd": "2023-07-01-c07ab2f9-1",
+    "rpcd-mod-file": "2023-07-01-c07ab2f9-1",
+    "rpcd-mod-iwinfo": "2023-07-01-c07ab2f9-1",
+    "rpcd-mod-luci": "20240305-1",
+    "rpcd-mod-rrdns": "20170710",
+    "rpcd-mod-ucode": "2023-07-01-c07ab2f9-1",
+    "sqm-scripts": "1.6.0-1",
+    "tailscale": "1.58.2-1",
+    "tc-tiny": "6.3.0-1",
+    "tcpdump": "4.99.4-1",
+    "terminfo": "6.4-2",
+    "ubi-utils": "2.1.5-1",
+    "uboot-envtools": "2023.04-1",
+    "ubox": "2022-08-13-4c7b720b-2",
+    "ubus": "2023-06-05-f787c97b-1",
+    "ubusd": "2023-06-05-f787c97b-1",
+    "uci": "2023-08-10-5781664d-1",
+    "uclient-fetch": "2023-04-13-007d9454-1",
+    "ucode": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-fs": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-html": "1",
+    "ucode-mod-lua": "1",
+    "ucode-mod-math": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-nl80211": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-rtnl": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-ubus": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-uci": "2024-07-11-1a8a0bcf-3",
+    "ucode-mod-uloop": "2024-07-11-1a8a0bcf-3",
+    "uhttpd": "2023-06-25-34a8a74d-2",
+    "uhttpd-mod-lua": "2023-06-25-34a8a74d-2",
+    "uhttpd-mod-ubus": "2023-06-25-34a8a74d-2",
+    "urandom-seed": "3",
+    "urngd": "2023-11-01-44365eb1-1",
+    "usign": "2020-05-23-f1f65026-1",
+    "wireless-regdb": "2024.10.07-1",
+    "wpad-basic-mbedtls": "2023-09-08-e5ccbfc6-8",
+    "xtables-legacy": "1.8.8-2",
+    "zlib": "1.2.13-1"
+  },
+  "schema_version": 1
+}
