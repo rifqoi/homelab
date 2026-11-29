@@ -14,8 +14,10 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    dewclaw.url = "github:MakiseKurisu/dewclaw";
-    dewclaw.inputs.nixpkgs.follows = "nixpkgs";
+    openwrt-provider = {
+      url = "github:reznakt/terraform-provider-openwrt/45b78ddfde6284b4b059ea7d8ac785b2cacf1553";
+      flake = false;
+    };
   };
 
   outputs = {
@@ -26,7 +28,7 @@
     deploy-rs,
     microvm,
     talos-pilot,
-    dewclaw,
+    openwrt-provider,
     ...
   }: let
     lib = nixpkgs.lib;
@@ -47,9 +49,31 @@
 
     packages = forAllSystems (system: let
       pkgs = import nixpkgs {inherit system;};
+      openwrtProvider = (pkgs.callPackage (openwrt-provider + "/nix/package.nix") {}).overrideAttrs (old: {
+        patches = (old.patches or []) ++ [./hosts/openwrt/terraform/provider-config-names.patch];
+        vendorHash = "sha256-Od6jBlV7psRpePEKvbVxIsVq9txXvclE3GCPLU82NJI=";
+      });
+      openwrtCliConfig = pkgs.writeText "openwrt-tofu.rc" ''
+        provider_installation {
+          filesystem_mirror {
+            path = "${openwrtProvider}/share/terraform/plugins"
+            include = ["registry.opentofu.org/reznakt/openwrt"]
+          }
+          direct {
+            exclude = ["registry.opentofu.org/reznakt/openwrt"]
+          }
+        }
+      '';
     in {
-      openwrt = pkgs.callPackage dewclaw {
-        configuration = ./hosts/openwrt/configuration.nix;
+      openwrt-provider = openwrtProvider;
+      # OpenTofu, not Terraform: it encrypts state client-side before it reaches Garage.
+      openwrt = pkgs.writeShellApplication {
+        name = "openwrt-tofu";
+        runtimeInputs = [pkgs.opentofu];
+        text = ''
+          export TF_CLI_CONFIG_FILE=${openwrtCliConfig}
+          exec tofu -chdir="''${OPENWRT_TF_DIR:-hosts/openwrt/terraform}" "$@"
+        '';
       };
 
       fix-iscsi-target = pkgs.writeShellScriptBin "fix-iscsi-target" ''

@@ -1,5 +1,5 @@
-# OpenWRT Configuration for Router
-# Deploy with: nix run .#packages.x86_64-linux.openwrt.targets.router
+# Historical Dewclaw configuration; not connected to the flake outputs.
+# It omits the live VLANs. Use terraform/README.md for the current-state model.
 {
   openwrt.router = {
     # Deploy configuration

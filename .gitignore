@@ -1,0 +1,13 @@
+# Router Terraform state, plans and local credentials
+hosts/openwrt/terraform/.terraform/
+hosts/openwrt/terraform/*.tfstate*
+hosts/openwrt/terraform/*.tfplan
+hosts/openwrt/terraform/*.plan
+hosts/openwrt/terraform/*.tfvars
+hosts/openwrt/terraform/*.tfvars.json
+hosts/openwrt/terraform/crash*.log
+hosts/openwrt/terraform/.terraformrc
+hosts/openwrt/terraform/*.pem
+hosts/openwrt/terraform/*.key
+hosts/openwrt/terraform/__pycache__/
+hosts/openwrt/terraform/scripts/__pycache__/

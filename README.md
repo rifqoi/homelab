@@ -1,14 +1,14 @@
 # NixOS + Omni + Talos + Flux GitOps Homelab
 
-One repo rebuilds the whole lab: the OpenWrt router, the NixOS server it
-fronts, seven nixos-containers on that server, and the Talos Kubernetes
-cluster running on its VMs. `hosts/` and `modules/` are the NixOS side,
+One repo describes the lab: a captured OpenWrt Terraform configuration, the
+NixOS server it fronts, seven nixos-containers on that server, and the Talos
+Kubernetes cluster running on its VMs. Router adoption is not yet deployed. `hosts/` and `modules/` are the NixOS side,
 `k8s/` is the cluster, and Flux reconciles `k8s/clusters/production`
 from `main`.
 
 ```mermaid
 flowchart TB
-    R["OpenWrt router · 192.168.11.1<br/>dewclaw · DHCP + DNS for *.rifqoi.com"]
+    R["OpenWrt router · 192.168.11.1<br/>Terraform snapshot · DHCP + DNS for *.rifqoi.com"]
 
     subgraph ATLAS["atlas · NixOS · ZFS rpool · br30 192.168.30.101"]
         SVC["libvirtd + KSM · iscsi-target :3260 → rpool zvols<br/>prometheus · grafana · node/ping exporters · tailscale"]
@@ -43,8 +43,9 @@ flowchart TB
 - `flake.nix`: `nixosConfigurations` for `atlas` (x86_64, the server) and
   `vm` (aarch64 test box), a deploy-rs node for atlas, the dev shell, and
   apps wrapping the iSCSI recovery scripts.
-- `hosts/atlas`, `hosts/vm`, `hosts/openwrt`: per-machine configs. OpenWrt
-  is router config as Nix, built by dewclaw.
+- `hosts/atlas`, `hosts/vm`, `hosts/openwrt`: per-machine configs. OpenWrt's
+  current UCI settings are captured in `hosts/openwrt/terraform`, with a
+  Nix-pinned Terraform/provider wrapper. The old Dewclaw config is historical.
 - `modules/`: feature-flagged modules under `features.*` (containers,
   monitoring, storage, networking, virtualization) plus `common/` for the
   shared base.
@@ -132,13 +133,16 @@ nix develop                        # dev shell: talosctl, omnictl, kubectl,
                                    # helmfile, flux, sops, cilium-cli, ...
 deploy .#atlas                     # deploy-rs to atlas (magic rollback on)
 nix run .#build-atlas              # same thing via the flake app
-nix run .#packages.x86_64-linux.openwrt.targets.router   # push router config
+hosts/openwrt/terraform/scripts/tf.py plan   # router OpenTofu via SOPS; never an implicit apply
 omnictl cluster template sync -f k8s/omni/cluster-templates/cluster-template.yaml
 helmfile -f k8s/helm/helmfile.yaml sync   # Cilium bootstrap only
 nix run .#fix-iscsi-target -- atlas <pvc-uuid>            # see diagnostics/
 ```
 
 Per-component docs that go deeper than this file:
+
+- `hosts/openwrt/terraform/README.md`: router coverage, imports, secret handling,
+  DNS ownership boundaries, validation, and the not-yet-executed adoption plan.
 
 - `k8s/clusters/production/infrastructure/kgateway/README.md`: the shared
   `*.rifqoi.com` Gateway, the cutover outage postmortem, and the checklist
